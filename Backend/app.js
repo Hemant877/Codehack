@@ -1,0 +1,47 @@
+const express=require('express');
+const app=express();
+const main=require('./src/config/database');
+require('dotenv').config();
+const cookieParser=require('cookie-parser');
+const authRouter=require('./src/Router/authuser')
+const redisClient=require('./src/config/redis');
+const problemRouter=require('./src/Router/problemCreater');
+const SubmissionRouter=require('./src/Router/Submission');
+const cors =require('cors')
+app.use(express.json());
+app.use(cookieParser());
+
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true
+}));
+
+// implementing Routing
+app.use("/user",authRouter);
+app.use("/problem",problemRouter)
+app.use("/submission",SubmissionRouter);
+
+
+
+async function Connection(){
+
+    await Promise.all([redisClient.connect(),main()])
+    console.log("Connected to database");
+    app.listen((process.env.PORT),()=>{
+        console.log(`server is listening at port ${process.env.PORT}`)
+    }) 
+}
+
+Connection();
+// main()
+// .then( async()=>{
+//     console.log("Connect to database");
+//      app.listen((process.env.PORT),(req,res)=>{
+//     console.log(`server is listening at port ${process.env.PORT}`)
+// })
+// }).catch((err)=>{
+//     console.log("Error occured:",err.message);
+// })
+// app.listen((process.env.PORT),(req,res)=>{
+//     console.log(`server is listening at port ${process.env.PORT}`)
+// })
