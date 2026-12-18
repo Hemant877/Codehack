@@ -27,9 +27,12 @@ async function Connection(){
 
     await Promise.all([redisClient.connect(),main()])
     console.log("Connected to database");
-    app.listen((process.env.PORT),()=>{
-        console.log(`server is listening at port ${process.env.PORT}`)
-    }) 
+    // app.listen((process.env.PORT),()=>{
+    //     console.log(`server is listening at port ${process.env.PORT}`)
+    // }) 
+    app.listen(process.env.PORT, "0.0.0.0", () => {
+        console.log(`Server running on port ${process.env.PORT}`);
+    });
 }
 
 Connection();
