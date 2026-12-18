@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+Frontend/dist/
+Frontend/build/
+Backend/dist/
+*.log

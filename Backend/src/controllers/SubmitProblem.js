@@ -1,3 +1,6 @@
+// In this Code I am Solving the Problem of A coding problem submission and running on real testcases 
+// But it is on judge0 platform and this batch submsission of problem makes it run faster compare to other.
+
 const problem=require('../model/problem');
 const Submission=require('../model/submission');
 const User=require('../model/userSchema');
@@ -30,13 +33,13 @@ const SubmitProblem = async(req,res)=>{
         if(!value || !language || !UserId || !ProblemId)
             return res.status(400).send("Some field missing");
 
-        // Only handling the cpp case instead of c++
+    
         if(language==='cpp')
             language='c++'
-    // Fetching from problem database
+
     const Problem=await problem.findById(ProblemId);
 
-    // Storing the Submission by user since if fails then we have code of that user and later we update with final result
+   
     const SubmittedResult=await Submission.create({
         UserId,
         ProblemId,
@@ -46,7 +49,7 @@ const SubmitProblem = async(req,res)=>{
         testCasesTotal:Problem.hiddenTestCases.length
     })
    
-    // now we can submit code to Judge 0.
+   
     const languageId=getLanguageById(language);
   
     const submissions=Problem.hiddenTestCases.map((testcase)=>({
@@ -88,10 +91,6 @@ const SubmitProblem = async(req,res)=>{
     SubmittedResult.runtime=runtime
     SubmittedResult.memory=memory
     await SubmittedResult.save();
-
-
-    // ProblemId ko insert karenge userSchema ke problemSolved mein if it is not persent there.
-    // // req.result == user Information
 
     if(!req.result.problemSolved.includes(ProblemId)){
         req.result.problemSolved.push(ProblemId)
@@ -189,14 +188,3 @@ const Runcode=async(req,res)=>{
 
 module.exports= {SubmitProblem,Runcode,Submitdata}
 
-//     language_id: 54,
-//     stdin: '2 3',
-//     expected_output: '5',
-//     stdout: '5',
-//     status_id: 3,
-//     created_at: '2025-05-12T16:47:37.239Z',
-//     finished_at: '2025-05-12T16:47:37.695Z',
-//     time: '0.002',
-//     memory: 904,
-//     stderr: null,
-//     token: '611405fa-4f31-44a6-99c8-6f407bc14e73',

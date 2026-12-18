@@ -5,8 +5,8 @@ const redisClient = createClient({
   username: "default",
   password: process.env.Redis_Password,
  socket: {
-        host: 'redis-12798.crce300.ap-south-1-2.ec2.cloud.redislabs.com',
-        port: 12798
+        host: 'redis-10343.c212.ap-south-1-1.ec2.cloud.redislabs.com',
+        port: 10343
     }
 });
 
