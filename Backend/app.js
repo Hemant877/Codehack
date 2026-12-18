@@ -30,6 +30,9 @@ async function Connection(){
     // app.listen((process.env.PORT),()=>{
     //     console.log(`server is listening at port ${process.env.PORT}`)
     // }) 
+    app.get("/", (req, res) => {
+   res.send("Codehack Backend is running!");
+   });
     app.listen(process.env.PORT, "0.0.0.0", () => {
         console.log(`Server running on port ${process.env.PORT}`);
     });
