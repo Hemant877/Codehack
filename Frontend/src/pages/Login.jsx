@@ -108,7 +108,7 @@ function Login() {
           <div className="text-center mt-6">
             <span className="text-sm">
               Don't have an account?{' '} {/* Adjusted text slightly */}
-              <NavLink to="/singup" className="link link-primary">
+              <NavLink to="/signup" className="link link-primary">
                 Sign up
               </NavLink>
             </span>

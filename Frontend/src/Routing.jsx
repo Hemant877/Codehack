@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Problems from './pages/problem'
 import Editorpage from "./pages/Editorpage";
 import Profile from "./pages/Profile";
+import Roadmap from "./pages/Roadmap";
 import { useEffect } from "react";
 import { checkAuth } from "./authSlice";
 
@@ -35,6 +36,7 @@ function Routing(){
       <Route path="/problems" element={<Problems></Problems>}/>
       <Route path="/problems/:id" element={<Editorpage></Editorpage>}/>
       <Route path="/profile" element={<Profile></Profile>}/>
+      <Route path="/roadmap" element={<Roadmap/>}/>
       <Route path="*" element={<h1>404</h1>} />
     </Routes>
     </BrowserRouter>
